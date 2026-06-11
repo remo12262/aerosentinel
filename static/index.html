@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEROSENTINEL — Global Security Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="classification-banner">OFFICIAL PUBLIC SOURCES ONLY &nbsp;//&nbsp; UNCLASSIFIED &nbsp;//&nbsp; DEMONSTRATION PLATFORM</div>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>AEROSENTINEL</h1>
+      <p class="tagline">Global Security Intelligence Platform — Official Sources Only</p>
+    </div>
+  </div>
+  <div class="header-status">
+    <div class="utc-clock mono" id="utc-clock">--:--:-- UTC</div>
+    <div class="sys-status mono" id="sys-status"><span class="dot dot-ok"></span>OPERATIONAL</div>
+  </div>
+</header>
+
+<div class="status-strip">
+  <div class="status-cell"><span class="label">Items in database</span><span class="value mono" id="stat-items">—</span></div>
+  <div class="status-cell"><span class="label">Sources configured</span><span class="value mono" id="stat-sources">—</span></div>
+  <div class="status-cell"><span class="label">Last collection</span><span class="value mono" id="stat-lastfetch">never</span></div>
+  <button class="btn btn-primary" id="btn-refresh">REFRESH SOURCES</button>
+</div>
+
+<div class="refresh-report" id="refresh-report" hidden></div>
+
+<main class="layout">
+
+  <!-- LEFT: intelligence feed -->
+  <section class="panel feed-panel">
+    <div class="panel-head">
+      <h2>Intelligence Feed</h2>
+      <input type="search" id="feed-search" class="search" placeholder="Search items…" aria-label="Search items">
+    </div>
+    <nav class="tabs" id="category-tabs" aria-label="Filter by category">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="cyber">Cyber</button>
+      <button class="tab" data-cat="aviation_safety">Aviation Safety</button>
+      <button class="tab" data-cat="travel_advisory">Travel Advisories</button>
+      <button class="tab" data-cat="geopolitical">Geopolitical</button>
+      <button class="tab" data-cat="humanitarian">Humanitarian</button>
+    </nav>
+    <div class="feed" id="feed">
+      <div class="empty-state">No intelligence items yet. Run <strong>REFRESH SOURCES</strong> to collect from official feeds.</div>
+    </div>
+  </section>
+
+  <!-- RIGHT: AI analysis -->
+  <aside class="analysis-col">
+
+    <section class="panel">
+      <div class="panel-head"><h2>Daily Intelligence Briefing</h2></div>
+      <p class="panel-note">Generates an executive-level briefing in English from the latest collected items. AI analysis requires the access code provided in the presentation letter.</p>
+      <div class="form-row">
+        <input type="password" id="briefing-code" class="input" placeholder="Access code" autocomplete="off">
+        <button class="btn btn-accent" id="btn-briefing">GENERATE BRIEFING</button>
+      </div>
+      <div class="output" id="briefing-output" hidden>
+        <div class="output-head">
+          <span class="mono" id="briefing-meta"></span>
+          <button class="btn btn-ghost" id="btn-copy-briefing">Copy</button>
+        </div>
+        <article class="markdown" id="briefing-content"></article>
+      </div>
+      <div class="error mono" id="briefing-error" hidden></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Event Threat Assessment</h2></div>
+      <p class="panel-note">Structured threat assessment for a specific event, site visit or off-site activity.</p>
+      <div class="form-grid">
+        <input type="text" id="ev-name" class="input" placeholder="Event name (e.g., International Air Show)">
+        <input type="text" id="ev-location" class="input" placeholder="Location (city, country)">
+        <input type="text" id="ev-date" class="input" placeholder="Date (e.g., 2026-07-14)">
+        <textarea id="ev-notes" class="input" rows="2" placeholder="Notes (attendees, assets, concerns…)"></textarea>
+        <input type="password" id="ev-code" class="input" placeholder="Access code" autocomplete="off">
+        <button class="btn btn-accent" id="btn-assessment">GENERATE ASSESSMENT</button>
+      </div>
+      <div class="output" id="assessment-output" hidden>
+        <div class="output-head">
+          <span class="mono" id="assessment-meta"></span>
+          <button class="btn btn-ghost" id="btn-copy-assessment">Copy</button>
+        </div>
+        <article class="markdown" id="assessment-content"></article>
+      </div>
+      <div class="error mono" id="assessment-error" hidden></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Briefing Archive</h2></div>
+      <div class="archive" id="archive"><div class="empty-state">No briefings generated yet.</div></div>
+    </section>
+
+  </aside>
+</main>
+
+<footer class="site-footer">
+  Demo platform built by <strong>Remo Pulcini</strong> — AI-assisted analysis powered by Anthropic Claude.
+  All data from official public sources (CISA, ENISA, EASA, FAA, US State Dept, UK FCDO, NATO, UN OCHA, GDELT).
+  Not affiliated with or endorsed by Boeing.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
