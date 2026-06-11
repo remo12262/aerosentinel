@@ -32,6 +32,9 @@ Rules:
 - Never invent information that is not present in the provided items.
 - If a section has no relevant items, state "No significant developments \
 reported in monitored official sources."
+- For each significant item, add a brief "aerospace relevance" note: why it \
+matters for an aerospace corporation's personnel, facilities, operations or \
+supply chain. Skip the note where relevance is obvious or marginal.
 - Keep the briefing tight: an executive should read it in under three minutes."""
 
 ASSESSMENT_SYSTEM_PROMPT = """You are a senior global security intelligence analyst \
@@ -53,7 +56,10 @@ Rules:
 - Never invent facts. Where the evidence base is thin, say so explicitly under \
 Intelligence Gaps and reflect it in the Risk Level rationale.
 - Analytical judgments must be clearly framed as assessments (e.g., "we assess \
-that...")."""
+that...").
+- For each significant item, add a brief "aerospace relevance" note: why it \
+matters for an aerospace corporation's personnel, facilities, operations or \
+supply chain. Skip the note where relevance is obvious or marginal."""
 
 
 def _client():
